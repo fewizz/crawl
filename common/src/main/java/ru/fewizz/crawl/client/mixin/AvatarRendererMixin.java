@@ -35,8 +35,8 @@ abstract class AvatarRendererMixin<AvatarlikeEntity extends Avatar & ClientAvata
 				((PlayerExtended) e).crawl_wasPreviouslyCrawling()
 			);
 
-		((CrawlingState) state).setCrawling(CrawlClient.replaceAnimation ? crawling : false);
-		state.isVisuallySwimming |= !CrawlClient.replaceAnimation && crawling;
+		((CrawlingState) state).setCrawling(CrawlClient.replaceAnimation() ? crawling : false);
+		state.isVisuallySwimming |= !CrawlClient.replaceAnimation() && crawling;
 		state.isCrouching &= !crawling;
 	}
 
@@ -49,7 +49,7 @@ abstract class AvatarRendererMixin<AvatarlikeEntity extends Avatar & ClientAvata
 		)
 	)
 	float rotateWhenCrawlingSameWayAsWhenSwimming(float swimAmount, @Local AvatarRenderState state) {
-		if (CrawlClient.replaceAnimation && ((CrawlingState) state).isCrawling()) {
+		if (CrawlClient.replaceAnimation() && ((CrawlingState) state).isCrawling()) {
 			swimAmount += 0.0001F;  // evil :)
 		}
 		return swimAmount;
@@ -63,7 +63,7 @@ abstract class AvatarRendererMixin<AvatarlikeEntity extends Avatar & ClientAvata
 		)
 	)
 	boolean applyXRotationWhenCrawling(boolean isVisuallySwimming, @Local AvatarRenderState state) {
-		return (CrawlClient.replaceAnimation && ((CrawlingState) state).isCrawling()) || isVisuallySwimming;
+		return (CrawlClient.replaceAnimation() && ((CrawlingState) state).isCrawling()) || isVisuallySwimming;
 	}
 
 	@ModifyExpressionValue(method = "setupRotations", at = @At(value = "CONSTANT", args="floatValue=-1.0F"))

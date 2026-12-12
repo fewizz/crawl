@@ -43,7 +43,7 @@ public abstract class HumanoidModelMixin<T extends HumanoidRenderState> extends 
 		)
 	)
 	float skipSwimmingRenderingIfNotInWater(float leaningPitch, HumanoidRenderState state) {
-		return !CrawlClient.replaceAnimation || state.isVisuallySwimming ? leaningPitch : 0.0F;
+		return !CrawlClient.replaceAnimation() || state.isVisuallySwimming ? leaningPitch : 0.0F;
 	}
 
 	@Inject(
@@ -51,7 +51,7 @@ public abstract class HumanoidModelMixin<T extends HumanoidRenderState> extends 
 		at = @At("TAIL")
 	)
 	void afterSetAngles(HumanoidRenderState state, CallbackInfo ci) {
-		if (!(CrawlClient.replaceAnimation && ((CrawlingState) state).isCrawling())) return;
+		if (!(CrawlClient.replaceAnimation() && ((CrawlingState) state).isCrawling())) return;
 
 		float walkDist = state.walkAnimationPos;
 		float sa = state.swimAmount;

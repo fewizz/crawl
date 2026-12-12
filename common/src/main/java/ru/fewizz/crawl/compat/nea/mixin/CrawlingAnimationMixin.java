@@ -16,7 +16,7 @@ public class CrawlingAnimationMixin {
 
 	@ModifyReturnValue(method = "isValid", at = @At("RETURN"), remap = false)
 	boolean isValid(boolean original, @Local(argsOnly = true) AbstractClientPlayer entity) {
-		return (original || entity.hasPose(Crawl.Shared.CRAWLING)) && !CrawlClient.replaceAnimation;
+		return (original || entity.hasPose(Crawl.Shared.CRAWLING)) && !CrawlClient.replaceAnimation();
 	}
 
 }

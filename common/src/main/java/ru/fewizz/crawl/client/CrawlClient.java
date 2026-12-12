@@ -20,7 +20,18 @@ public class CrawlClient {
 
 	public static final OptionInstance<Boolean> crawlToggled;
 	public static final KeyMapping key;
-	public static boolean replaceAnimation = true;
+
+	private static boolean replaceAnimation = true;
+
+	public static boolean replaceAnimation() {
+		return CrawlClient.replaceAnimation;
+	}
+
+	public static void setReplaceAnimation(boolean value) {
+		boolean save = value != CrawlClient.replaceAnimation;
+		CrawlClient.replaceAnimation = value;
+		if (save) { saveOptions(); }
+	}
 
 	static {
 		crawlToggled = new OptionInstance<>(

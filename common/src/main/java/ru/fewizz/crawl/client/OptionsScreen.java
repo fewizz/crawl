@@ -21,10 +21,9 @@ public class OptionsScreen extends OptionsSubScreen {
 		this.list.addBig(
 			OptionInstance.createBoolean(
 				"crawl.config.replace_animation",
-				CrawlClient.replaceAnimation,
+				CrawlClient.replaceAnimation(),
 				(value) -> {
-					CrawlClient.replaceAnimation = value;
-					CrawlClient.saveOptions();
+					CrawlClient.setReplaceAnimation(value);
 				}
 			)
 		);
