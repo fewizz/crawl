@@ -1,6 +1,5 @@
 package ru.fewizz.crawl.neoforge;
 
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLLoader;
 
 public class PlatformHelperService extends ru.fewizz.crawl.PlatformHelperService {
