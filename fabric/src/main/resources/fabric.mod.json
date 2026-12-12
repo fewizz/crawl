@@ -38,6 +38,7 @@
 		"crawl.mixins.json",
 		"crawl.client.mixins.json",
 		"crawl.compat.nea.mixins.json",
-		"crawl.compat.fpm.mixins.json"
+		"crawl.compat.fpm.mixins.json",
+		"crawl.compat.invmove.mixins.json"
 	]
 }

@@ -24,6 +24,9 @@ config = "crawl.compat.nea.mixins.json"
 [[mixins]]
 config = "crawl.compat.fpm.mixins.json"
 
+[[mixins]]
+config = "crawl.compat.invmove.mixins.json"
+
 [[dependencies.crawl]]
 modId = "neoforge"
 type = "required"

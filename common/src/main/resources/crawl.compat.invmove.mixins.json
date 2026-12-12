@@ -1,0 +1,9 @@
+{
+	"package": "ru.fewizz.crawl.compat.invmove.mixin",
+	"minVersion": "0.8",
+	"required": false,
+	"plugin": "ru.fewizz.crawl.compat.invmove.MixinPlugin",
+	"client": [
+		"VanillaModuleMixin"
+	]
+}

@@ -20,6 +20,8 @@ dependencies {
 	compileOnly project(":common")
 	compileOnly "maven.modrinth:not-enough-animations:${project.not_enough_animations_modrinth_neoforge_id}"
 	compileOnly "maven.modrinth:first-person-model:${project.first_person_model_neoforge_id}"
+	implementation "maven.modrinth:invmove:0.9.6+26.3-neoforge"
+	implementation "maven.modrinth:cloth-config:26.3.161+neoforge"
 }
 
 base {

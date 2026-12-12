@@ -32,6 +32,8 @@ dependencies {
 	implementation "maven.modrinth:not-enough-animations:${project.not_enough_animations_modrinth_fabric_id}"
 	implementation "maven.modrinth:first-person-model:${project.first_person_model_fabric_id}"
 	// implementation "maven.modrinth:carpet:26.2"
+	implementation "maven.modrinth:invmove:0.9.6+26.3-fabric"
+	implementation "maven.modrinth:cloth-config:26.3.161+fabric"
 }
 
 compileJava.source project(":common").sourceSets.main.allSource
